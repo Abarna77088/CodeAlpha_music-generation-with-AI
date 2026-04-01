@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Music Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b, #111827);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .title h1 {
+      font-size: 2.2rem;
+      color: #38bdf8;
+    }
+
+    .title p {
+      margin-top: 8px;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.07);
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.03);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #f8fafc;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+    }
+
+    input[type="file"],
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+      transform: scale(1.02);
+    }
+
+    .output {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.07);
+      padding: 20px;
+      border-radius: 16px;
+    }
+
+    .output h2 {
+      margin-bottom: 15px;
+      color: #f8fafc;
+    }
+
+    .status-box {
+      background: #0f172a;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 15px;
+      min-height: 100px;
+      color: #cbd5e1;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+
+    .download-btn {
+      background: #22c55e;
+      color: white;
+      margin-top: 15px;
+    }
+
+    .download-btn:hover {
+      background: #16a34a;
+    }
+
+    .footer-note {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .title h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="title">
+      <h1>🎵 AI Music Generator</h1>
+      <p>Generate new melodies from MIDI input using AI</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🎹 Upload & Configure</h2>
+
+        <label for="midiFile">Upload MIDI File</label>
+        <input type="file" id="midiFile" accept=".mid,.midi" />
+
+        <label for="style">Select Music Style</label>
+        <select id="style">
+          <option value="classical">Classical</option>
+          <option value="jazz">Jazz</option>
+          <option value="pop">Pop</option>
+          <option value="lofi">Lo-Fi</option>
+          <option value="piano">Piano</option>
+        </select>
+
+        <label for="seqLength">Sequence Length</label>
+        <input type="number" id="seqLength" min="10" max="500" value="100" />
+
+        <label for="notesCount">Number of Notes to Generate</label>
+        <input type="number" id="notesCount" min="10" max="1000" value="200" />
+
+        <button onclick="generateMusic()">Generate Music</button>
+      </div>
+
+      <div class="card">
+        <h2>🤖 AI Process</h2>
+        <p style="line-height: 1.8; color: #cbd5e1;">
+          This interface simulates an AI-based music generation system.
+          In a real project, the backend can use:
+        </p>
+        <ul style="margin-top: 15px; padding-left: 20px; line-height: 2; color: #e2e8f0;">
+          <li>Python + Flask / FastAPI</li>
+          <li>TensorFlow / Keras (LSTM)</li>
+          <li>music21 for MIDI processing</li>
+          <li>PrettyMIDI or MIDIUtil</li>
+        </ul>
+
+        <p style="margin-top: 15px; color: #94a3b8;">
+          You can connect this UI to your trained AI model later.
+        </p>
+      </div>
+    </div>
+
+    <div class="output">
+      <h2>🎶 Generated Output</h2>
+
+      <div class="status-box" id="statusBox">
+        Upload a MIDI file and click <b>Generate Music</b> to begin.
+      </div>
+
+      <audio id="audioPlayer" controls>
+        <source src="" type="audio/mpeg">
+        Your browser does not support audio playback.
+      </audio>
+
+      <button class="download-btn" onclick="downloadMusic()">Download Generated Music</button>
+    </div>
+
+    <div class="footer-note">
+      Project UI for Internship Task 3 – Music Generation with AI
+    </div>
+  </div>
+
+  <script>
+    function generateMusic() {
+      const midiFile = document.getElementById("midiFile").files[0];
+      const style = document.getElementById("style").value;
+      const seqLength = document.getElementById("seqLength").value;
+      const notesCount = document.getElementById("notesCount").value;
+      const statusBox = document.getElementById("statusBox");
+
+      if (!midiFile) {
+        alert("Please upload a MIDI file first.");
+        return;
+      }
+
+      statusBox.innerHTML = `
+        <b>Processing Started...</b><br><br>
+        🎼 File: ${midiFile.name}<br>
+        🎹 Style: ${style}<br>
+        🔢 Sequence Length: ${seqLength}<br>
+        🎵 Notes to Generate: ${notesCount}<br><br>
+        ⏳ AI model is generating your music...
+      `;
+
+      setTimeout(() => {
+        statusBox.innerHTML = `
+          <b>Music Generated Successfully! ✅</b><br><br>
+          🎼 Input File: ${midiFile.name}<br>
+          🎹 Style: ${style}<br>
+          🎵 New melody has been created.<br><br>
+          ▶ You can now play or download the generated music.
+        `;
+
+        document.getElementById("audioPlayer").src =
+          "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
+      }, 3000);
+    }
+
+    function downloadMusic() {
+      const audioSrc = document.getElementById("audioPlayer").src;
+
+      if (!audioSrc) {
+        alert("No generated music available yet.");
+        return;
+      }
+
+      const link = document.createElement("a");
+      link.href = audioSrc;
+      link.download = "generated_music.mp3";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+
+</body>
+</html>
